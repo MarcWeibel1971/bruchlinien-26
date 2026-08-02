@@ -49,7 +49,7 @@ flowchart LR
     F -->|nein| H[Archiv mit Begründung]
 ```
 
-Die vollständige Betriebsbeschreibung inklusive Qualitätsgates steht in [`docs/n8n-wochenworkflow.md`](docs/n8n-wochenworkflow.md).
+Die vollständige Betriebsbeschreibung inklusive Qualitätsgates steht in [`docs/n8n-wochenworkflow.md`](docs/n8n-wochenworkflow.md). Eine konkrete, sichere Schritt-für-Schritt-Anleitung für den Import in ein bestehendes n8n-Konto steht in [`docs/n8n-import-bestehendes-konto.md`](docs/n8n-import-bestehendes-konto.md).
 
 ## Daten- und Quellenethik
 
@@ -69,6 +69,8 @@ Beiträge sind willkommen. Bitte lesen Sie zuerst [`CONTRIBUTING.md`](CONTRIBUTI
 | [`docs/familienvorsorge-plan-b.md`](docs/familienvorsorge-plan-b.md) | Defensiver Familienvorsorgeplan und Warnstufen. |
 | [`docs/familiennotfallplan-vorlage.md`](docs/familiennotfallplan-vorlage.md) | Private, nicht zu veröffentlichende Planvorlage. |
 | [`docs/n8n-wochenworkflow.md`](docs/n8n-wochenworkflow.md) | n8n-Architektur, Qualitätsgates und Importprozess. |
+| [`docs/n8n-import-bestehendes-konto.md`](docs/n8n-import-bestehendes-konto.md) | Sicherer Import, Testlauf, Aktivierung und Credential-Grenzen im bestehenden n8n-Konto. |
+| [`docs/cartography-data.md`](docs/cartography-data.md) | Geodatenbasis, Kartenebenen, Nutzungsgrenzen und Implementierungsprüfung. |
 | [`docs/open-source-pruefung.md`](docs/open-source-pruefung.md) | Bewertung einschlägiger Open-Source-Ansätze und Lizenzgrenzen. |
 | [`data/README.md`](data/README.md) | Datenvertrag für veröffentlichte Stände und wöchentliche Prüfkandidaten. |
 | [`docs/github-actions-ci.yml.example`](docs/github-actions-ci.yml.example) | Bereite GitHub-Actions-Prüfung; nach dem ersten Push unter `.github/workflows/ci.yml` ablegen. |

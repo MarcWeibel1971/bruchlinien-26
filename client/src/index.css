@@ -314,6 +314,50 @@
   .static-map-marker.is-selected .static-map-marker__halo { fill: rgba(194,59,49,.3); stroke: var(--vermilion-deep); stroke-width: 2; }
   .static-map-marker__label { fill: #19343e; paint-order: stroke; stroke: #f4f0e6; stroke-width: 4px; stroke-linejoin: round; font: 700 11px var(--mono); letter-spacing: .06em; text-anchor: middle; }
   .static-world-map__annotations { fill: #35535b; stroke: #35535b; stroke-width: 1; font: 600 8px var(--mono); letter-spacing: .06em; }
+  /* Detailed atlas cartography: country geometry frames evidence; it never implies sovereignty or control. */
+  .map-shell--detailed { height: 456px; background: #d9e1dd; box-shadow: inset 0 0 0 1px rgba(17,41,52,.13), inset 0 -38px 58px rgba(17,41,52,.05); }
+  .atlas-world-map { position: relative; z-index: 2; display: block; width: 100%; height: 100%; overflow: visible; }
+  .mobile-atlas-map { display: none; }
+  .atlas-world-map__ocean { fill: #dce5e1; }
+  .atlas-world-map__grid { opacity: .68; }
+  .atlas-world-map__graticule { fill: none; stroke: #698386; stroke-width: .7; opacity: .52; }
+  .atlas-world-map__countries { transition: opacity 180ms var(--ease-out); }
+  .atlas-world-map__countries.is-muted { opacity: .13; }
+  .atlas-country { fill: #bdcfca; stroke: #f4f0e6; stroke-width: .36; vector-effect: non-scaling-stroke; transition: fill 180ms var(--ease-out), opacity 180ms var(--ease-out); }
+  .atlas-country.is-context { fill: #92afa9; stroke: #4d7272; stroke-width: .6; }
+  .atlas-world-map__boundary { fill: none; stroke: rgba(37, 72, 78, .58); stroke-width: .52; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .atlas-zone path:first-child { fill: rgba(194,59,49,.1); stroke: rgba(194,59,49,.84); stroke-width: 1.25; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
+  .atlas-zone__hatch { fill: url(#zone-hatch); stroke: none !important; pointer-events: none; }
+  .atlas-zone--maritime path:first-child { stroke: #ba8b45; fill: rgba(186,139,69,.08); }
+  .atlas-zone--front path:first-child { stroke: #c23b31; stroke-dasharray: 2.5 2.5; }
+  .atlas-waterway path { fill: none; stroke: #8e6729; stroke-width: 1.8; stroke-dasharray: 4 3; opacity: .93; vector-effect: non-scaling-stroke; }
+  .atlas-waterway--chokepoint path { stroke: #c23b31; stroke-width: 2.25; stroke-dasharray: none; }
+  .atlas-waterway circle { fill: #f4f0e6; stroke: #8e6729; stroke-width: 1.3; }
+  .atlas-waterway text { fill: #785a2e; font: 600 7.3px var(--mono); letter-spacing: .06em; paint-order: stroke; stroke: #edf0e7; stroke-width: 3px; stroke-linejoin: round; }
+  .atlas-support-route { fill: none; stroke-width: 2.3; stroke-linecap: round; opacity: .94; vector-effect: non-scaling-stroke; color: var(--vermilion); }
+  .atlas-support-route--gesichert { stroke: var(--vermilion); color: var(--vermilion); }
+  .atlas-support-route--gut-dokumentiert { stroke: var(--ochre); color: var(--ochre); stroke-dasharray: 5 3; }
+  .atlas-support-route--umstritten { stroke: #a87a2d; color: #a87a2d; stroke-dasharray: 2 4; }
+  .atlas-conflict-marker { cursor: pointer; outline: none; }
+  .atlas-conflict-marker__halo { fill: rgba(194,59,49,.12); stroke: rgba(194,59,49,.42); stroke-width: 1.2; }
+  .atlas-conflict-marker__dot { fill: var(--vermilion); stroke: #fff8eb; stroke-width: 1.5; }
+  .atlas-conflict-marker:hover .atlas-conflict-marker__halo, .atlas-conflict-marker:focus .atlas-conflict-marker__halo { fill: rgba(194,59,49,.25); stroke: var(--vermilion-deep); stroke-width: 1.8; }
+  .atlas-conflict-marker.is-selected .atlas-conflict-marker__halo { fill: rgba(194,59,49,.25); stroke: var(--vermilion-deep); stroke-width: 2.2; }
+  .atlas-conflict-marker__index { fill: var(--vermilion-deep); font: 700 12px var(--mono); text-anchor: middle; paint-order: stroke; stroke: #f4f0e6; stroke-width: 3px; }
+  .atlas-conflict-marker__label { fill: #15333d; font: 700 10px var(--mono); letter-spacing: .05em; text-anchor: middle; paint-order: stroke; stroke: #f4f0e6; stroke-width: 4px; stroke-linejoin: round; }
+  .atlas-map-label { fill: #39565d; font: 600 7px var(--mono); letter-spacing: .09em; text-anchor: middle; paint-order: stroke; stroke: #edf0e7; stroke-width: 3px; stroke-linejoin: round; }
+  .atlas-map-label--region { fill: #698185; font-size: 8.5px; letter-spacing: .18em; }
+  .atlas-map-label--city { fill: #25434a; font-size: 6.8px; }
+  .atlas-map-label--zone { fill: var(--vermilion-deep); font-size: 7.5px; letter-spacing: .12em; }
+  .atlas-coordinates { fill: #547277; font: 600 7px var(--mono); letter-spacing: .06em; }
+  .map-layer-controls { position: absolute; z-index: 5; top: .7rem; right: .7rem; display: flex; gap: .25rem; padding: .28rem; background: rgba(244,240,230,.91); box-shadow: 0 5px 15px rgba(17,41,52,.12); border: 1px solid rgba(17,41,52,.15); }
+  .map-layer-controls button { display: inline-flex; align-items: center; gap: .25rem; padding: .28rem .38rem; border: 1px solid transparent; background: transparent; color: #5a7075; font: .52rem var(--mono); letter-spacing: .04em; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+  .map-layer-controls button:hover, .map-layer-controls button:focus-visible { color: var(--ink); border-color: rgba(17,41,52,.22); }
+  .map-layer-controls button.is-active { background: #183842; color: #f7f1e6; border-color: #183842; }
+  .map-key--detailed { gap: .62rem; }
+  .legend-zone { display: block; width: 13px; height: 7px; border: 1px dashed var(--vermilion); background: repeating-linear-gradient(45deg, rgba(194,59,49,.5) 0 1px, transparent 1px 4px); }
+  .legend-waterway { display: block; width: 15px; border-top: 2px dashed #8e6729; }
+  .map-attribution { position: absolute; z-index: 4; right: .75rem; bottom: .76rem; color: #557077; font: .48rem var(--mono); letter-spacing: .05em; opacity: .85; }
   /* Paper-led editorial revision: ink frames the page; ivory carries the analysis. */
   .atlas-workspace { background: var(--paper); }
   .map-column { background: #f3efe5; color: var(--ink); }
@@ -430,6 +474,15 @@
     .mobile-node--three { left: 74%; top: 44%; }
     .mobile-node--four { left: 60%; top: 58%; }
     .mobile-map-stamp small { position: absolute; left: 7px; bottom: 7px; color: #355159; font: 600 .46rem var(--mono); letter-spacing: .09em; }
+    .map-shell--detailed { height: 300px; background: #dce5e1; }
+    .map-shell--detailed .atlas-world-map { display: none !important; }
+    .map-shell--detailed .mobile-atlas-map { position: absolute; z-index: 2; display: block; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    .map-shell--detailed .map-layer-controls { display: none; }
+    .map-shell--detailed .map-key { left: .45rem; bottom: .45rem; gap: .35rem; padding: .33rem .4rem; font-size: .46rem; }
+    .map-shell--detailed .map-key div:nth-child(3), .map-shell--detailed .map-key div:nth-child(4) { display: none; }
+    .map-shell--detailed .map-attribution { right: .45rem; bottom: .43rem; font-size: .4rem; }
+    .map-shell--detailed .atlas-map-label--region, .map-shell--detailed .atlas-map-label--city, .map-shell--detailed .atlas-waterway text { display: none; }
+    .map-shell--detailed .atlas-conflict-marker__label { font-size: 7px; }
     .map-caption { grid-template-columns: 1fr; gap: .62rem; }
     .map-key { max-width: calc(100% - 1.4rem); flex-wrap: wrap; }
     .conflict-dossier { display: block; padding: 1.1rem 1rem; }

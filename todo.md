@@ -15,3 +15,7 @@
 - [x] Öffentliches GitHub-Repository anlegen und den vollständigen Projektstand pushen
 - [x] Build, Interaktionen, Quellen und mobile Darstellung prüfen
 - [ ] Abschlussversion speichern und ausliefern
+- [x] Kartendaten um Ländergrenzen, Beschriftungen, Konfliktzonen, Seewege und Akteursknoten vertiefen
+- [x] Interaktive Kartenebenen für Konflikte, Einflussräume und Unterstützungsbeziehungen überarbeiten
+- [x] Import- und Credential-Anleitung für ein bestehendes n8n-Konto prüfen und dokumentieren
+- [x] Kartenrevision und Workflow-Importpfad validieren, versionieren und veröffentlichen
