@@ -11,7 +11,7 @@
 - [x] Menschliche Freigabe, Fehlerpfad, Auditprotokoll und Karten-Datenschema definieren
 - [x] Szenario-, Schweiz- und Vorsorgemodule im Atlas umsetzen
 - [ ] Wöchentlichen Aktualisierungslauf konfigurieren und dokumentieren
-- [ ] Beitragsleitfaden, Sicherheitsregeln und Lizenz für Collaboratoren erstellen
-- [ ] Öffentliches GitHub-Repository anlegen und den vollständigen Projektstand pushen
-- [ ] Build, Interaktionen, Quellen und mobile Darstellung prüfen
+- [x] Beitragsleitfaden, Sicherheitsregeln und Lizenz für Collaboratoren erstellen
+- [x] Öffentliches GitHub-Repository anlegen und den vollständigen Projektstand pushen
+- [x] Build, Interaktionen, Quellen und mobile Darstellung prüfen
 - [ ] Abschlussversion speichern und ausliefern

@@ -92,13 +92,23 @@
 }
 
 @layer components {
-  .atlas-page { position: relative; min-height: 100vh; overflow: hidden; background: var(--ink); color: var(--paper); }
+  .atlas-page { position: relative; min-height: 100vh; overflow: hidden; background: var(--paper); color: var(--ink); }
   .paper-grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.21; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
   .atlas-page::before { content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: 300px; background: linear-gradient(105deg, rgba(31, 75, 82, .38), rgba(17, 41, 52, .1) 55%, rgba(194, 59, 49, .1)); pointer-events: none; }
   .atlas-header, .context-strip, .atlas-workspace, .selected-briefing, .module-deck, .atlas-footer, .method-note { position: relative; z-index: 1; }
   .atlas-header { min-height: 92px; padding: 0 2rem; display: grid; grid-template-columns: minmax(260px, 1fr) auto minmax(210px, 1fr); gap: 2rem; align-items: center; border-bottom: 1px solid var(--line); }
   .brand-lockup { display: flex; align-items: center; gap: .85rem; min-width: 0; }
-  .brand-mark { width: 48px; height: 48px; object-fit: contain; flex: 0 0 auto; }
+  .fracture-mark { position: relative; display: inline-block; width: 48px; height: 48px; flex: 0 0 auto; overflow: hidden; background: var(--paper); border: 1px solid rgba(238,233,220,.38); }
+  .fracture-mark::before { content: ""; position: absolute; width: 34px; height: 34px; left: 6px; top: 6px; border: 1.5px solid var(--ink); border-radius: 50%; }
+  .fracture-mark i, .fracture-mark b, .fracture-mark em { position: absolute; display: block; background: var(--vermilion); transform: rotate(-37deg); transform-origin: left center; }
+  .fracture-mark i { left: 17px; top: 7px; width: 3px; height: 42px; }
+  .fracture-mark b { left: 23px; top: 21px; width: 20px; height: 2px; }
+  .fracture-mark em { left: 4px; top: 29px; width: 21px; height: 2px; }
+  .fracture-mark--compact { width: 24px; height: 24px; }
+  .fracture-mark--compact::before { width: 17px; height: 17px; left: 3px; top: 3px; border-width: 1px; }
+  .fracture-mark--compact i { left: 8px; top: 3px; width: 2px; height: 22px; }
+  .fracture-mark--compact b { left: 11px; top: 10px; width: 10px; height: 1px; }
+  .fracture-mark--compact em { left: 2px; top: 15px; width: 10px; height: 1px; }
   .brand-name { margin: 0; line-height: .82; font-family: var(--display); font-size: 1.8rem; font-weight: 800; letter-spacing: .045em; color: var(--paper); }
   .brand-name span { color: var(--vermilion); }
   .brand-subline, .eyebrow { margin: 0; font-family: var(--mono); font-size: .61rem; font-weight: 600; letter-spacing: .13em; color: rgba(238, 233, 220, .65); }
@@ -211,7 +221,7 @@
   .source-stack { padding: 1.05rem 1.2rem; border-left: 1px solid var(--line); display: grid; align-content: center; gap: .35rem; }
   .source-stack > span { color: rgba(238,233,220,.5); font: .55rem var(--mono); letter-spacing: .08em; }
   .source-stack a { display: inline-flex; align-items: center; gap: .28rem; width: max-content; max-width: 100%; color: var(--paper); text-decoration: none; font-size: .71rem; line-height: 1.15; }
-  .module-deck { padding: 3rem 2rem 3.6rem; background-color: #193743; background-image: linear-gradient(122deg, rgba(17,41,52,.94) 0%, rgba(17,41,52,.86) 56%, rgba(17,41,52,.94)), url("/manus-storage/bruchlinien-editorial-atlas-reference_f87d314e.jpg"); background-size: cover; background-position: center; border-bottom: 1px solid var(--line); }
+  .module-deck { padding: 3rem 2rem 3.6rem; background-color: var(--paper); background-size: cover; background-position: center; border-bottom: 1px solid var(--line); }
   .map-module-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2.2rem; max-width: 1320px; margin: 0 auto; }
   .module-intro h2, .module-headline h2 { margin: .36rem 0 .72rem; color: var(--paper); font: 700 clamp(2rem, 3.4vw, 3.6rem)/.85 var(--display); text-transform: uppercase; letter-spacing: -.015em; }
   .module-intro > p { margin: 0; color: rgba(238,233,220,.76); font-size: 1rem; line-height: 1.45; max-width: 580px; }
@@ -290,6 +300,68 @@
   .footer-brand img { width: 24px; height: 24px; object-fit: contain; }
   .atlas-footer p { margin: 0; text-align: center; }
   .atlas-footer > a { justify-self: end; display: inline-flex; align-items: center; gap: .3rem; color: var(--paper); text-decoration: none; font: .58rem var(--mono); }
+  .static-world-map { position: relative; z-index: 2; display: block; width: 100%; height: 100%; background: #dfe3da; }
+  .mobile-map-stamp { display: none; }
+  .static-world-map__land { fill: #819c98; stroke: #4a6a70; stroke-width: 1.1; }
+  .static-world-map__graticule-labels { fill: #365159; font: 600 8px var(--mono); letter-spacing: .08em; }
+  .static-map-route { fill: none; stroke-width: 2.2; stroke-linecap: round; opacity: .84; }
+  .static-map-route--gesichert { stroke: var(--vermilion); }
+  .static-map-route--gut-dokumentiert { stroke: var(--ochre); }
+  .static-map-route--umstritten { stroke: var(--ochre); stroke-dasharray: 7 6; }
+  .static-map-marker { cursor: pointer; outline: none; }
+  .static-map-marker__halo { fill: rgba(194,59,49,.14); stroke: rgba(194,59,49,.55); stroke-width: 1; }
+  .static-map-marker__dot { fill: var(--vermilion); stroke: #fff8eb; stroke-width: 1.4; }
+  .static-map-marker.is-selected .static-map-marker__halo { fill: rgba(194,59,49,.3); stroke: var(--vermilion-deep); stroke-width: 2; }
+  .static-map-marker__label { fill: #19343e; paint-order: stroke; stroke: #f4f0e6; stroke-width: 4px; stroke-linejoin: round; font: 700 11px var(--mono); letter-spacing: .06em; text-anchor: middle; }
+  .static-world-map__annotations { fill: #35535b; stroke: #35535b; stroke-width: 1; font: 600 8px var(--mono); letter-spacing: .06em; }
+  /* Paper-led editorial revision: ink frames the page; ivory carries the analysis. */
+  .atlas-workspace { background: var(--paper); }
+  .map-column { background: #f3efe5; color: var(--ink); }
+  .map-column .eyebrow, .map-coordinates, .map-coordinates strong { color: #40565d; }
+  .map-column__header h1 { color: var(--ink); }
+  .map-shell { border-color: rgba(17,41,52,.33); background: #dfe3da; }
+  .map-caption p { color: #42575d; }
+  .caption-key { color: var(--vermilion-deep); }
+  .selected-briefing { background: #e8e1d2; color: var(--ink); border-bottom-color: rgba(17,41,52,.2); }
+  .selected-briefing__body .eyebrow, .selected-briefing__body p:last-child { color: #263e47; }
+  .source-stack { border-left-color: rgba(17,41,52,.16); }
+  .source-stack > span { color: #5b6b70; }
+  .source-stack a { color: var(--ink); }
+  .module-deck { background-color: var(--paper); background-size: cover; background-position: center; color: var(--ink); }
+  .module-intro h2, .module-headline h2 { color: var(--ink); }
+  .module-intro > p, .module-headline > p { color: #3f555b; }
+  .evidence-grid small { color: #55686c; }
+  .evidence-grid strong { color: var(--ink); }
+  .region-plate { position: relative; min-height: 280px; overflow: hidden; background: #183742; border-color: rgba(17,41,52,.32); }
+  .region-plate::before { content: ""; position: absolute; inset: 0; opacity: .92; background-image: linear-gradient(124deg, transparent 0 44%, rgba(194,59,49,.75) 44.2% 44.8%, transparent 45% 100%), repeating-linear-gradient(0deg, rgba(238,233,220,.07) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(238,233,220,.07) 0 1px, transparent 1px 22px); }
+  .region-plate--middle-east::before { background-image: linear-gradient(35deg, transparent 0 38%, rgba(186,139,69,.88) 38.3% 39%, transparent 39.3% 100%), repeating-radial-gradient(circle at 60% 30%, rgba(238,233,220,.18) 0 1px, transparent 1px 16px); }
+  .region-plate--africa-pacific::before { background-image: linear-gradient(154deg, transparent 0 52%, rgba(29,123,130,.95) 52.2% 53%, transparent 53.2% 100%), repeating-linear-gradient(45deg, rgba(238,233,220,.08) 0 1px, transparent 1px 16px); }
+  .region-plate > * { position: relative; z-index: 1; }
+  .scenario-grid { border-color: rgba(17,41,52,.24); }
+  .scenario-card { background: rgba(250,248,241,.78); border-right-color: rgba(17,41,52,.2); }
+  .scenario-card::after { opacity: .42; }
+  .scenario-card h3 { color: var(--ink); }
+  .scenario-card p { color: #40575d; }
+  .scenario-card > small { border-top-color: rgba(17,41,52,.16); color: #607176; }
+  .scenario-track { background: rgba(17,41,52,.15); }
+  .scenario-method { color: #4d6267; }
+  .alert-ladder { border-color: rgba(17,41,52,.22); background: rgba(17,41,52,.2); }
+  .alert-step { background: rgba(250,248,241,.88); }
+  .alert-step h3 { color: var(--ink); }
+  .alert-step p { color: #40575d; }
+  .preparedness-card, .sources-card { border-color: rgba(17,41,52,.2); background: rgba(250,248,241,.76); }
+  .preparedness-card > p { color: #40575d; }
+  .preparedness-tags span { border-color: rgba(17,41,52,.2); color: var(--ink); }
+  .swiss-source-list { border-top-color: rgba(17,41,52,.16); }
+  .swiss-source-list a { border-bottom-color: rgba(17,41,52,.16); color: var(--ink); }
+  .swiss-source-list small { color: #5f7075; }
+  .workflow-node { border-color: rgba(17,41,52,.25); background: rgba(250,248,241,.8); }
+  .workflow-node::after { border-color: rgba(17,41,52,.44); background: #f0ebdf; }
+  .workflow-node h3 { color: var(--ink); }
+  .workflow-node p { color: #4e6267; }
+  .workflow-guardrails { border-color: rgba(17,41,52,.2); background: rgba(17,41,52,.2); }
+  .workflow-guardrails > div { background: rgba(250,248,241,.88); }
+  .workflow-guardrails p { color: #465b60; }
   .enter-brief { animation: brief-in 260ms var(--ease-out) both; }
   @keyframes brief-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
@@ -339,7 +411,25 @@
     .map-column__header h1 { font-size: 2.3rem; }
     .map-coordinates { display: none; }
     .map-focus-label { top: 6.15rem; left: 1rem; }
-    .map-shell { height: 370px; }
+    .map-shell { height: 370px; background-color: #dfe3da; background-image: linear-gradient(90deg, rgba(238,233,220,.05), rgba(238,233,220,.14)), url("/manus-storage/bruchlinien-editorial-atlas-reference_6efa5560.jpg"); background-size: cover; background-position: 78% center; }
+    .static-world-map { display: none !important; }
+    .mobile-map-stamp { display: none; }
+    .mobile-map-stamp::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 0 48%, rgba(194,59,49,.1) 48.2% 48.5%, transparent 48.8%); }
+    .mobile-land { position: absolute; display: block; background: #819c98; border: 1px solid #4a6a70; clip-path: polygon(12% 0, 75% 8%, 100% 39%, 74% 88%, 28% 100%, 0 56%); }
+    .mobile-land--americas { width: 25%; height: 45%; left: 7%; top: 14%; transform: rotate(12deg); }
+    .mobile-land--europe { width: 22%; height: 20%; left: 46%; top: 17%; }
+    .mobile-land--africa { width: 20%; height: 40%; left: 49%; top: 38%; transform: rotate(8deg); }
+    .mobile-land--asia { width: 34%; height: 34%; left: 65%; top: 22%; transform: rotate(-5deg); }
+    .mobile-land--oceania { width: 17%; height: 16%; right: 5%; bottom: 17%; }
+    .mobile-route { position: absolute; display: block; height: 0; border-top: 2px solid var(--vermilion); transform-origin: left center; }
+    .mobile-route--one { width: 45%; left: 36%; top: 33%; transform: rotate(-15deg); }
+    .mobile-route--two { width: 39%; left: 43%; top: 30%; transform: rotate(12deg); }
+    .mobile-node { position: absolute; z-index: 2; width: 10px; height: 10px; border-radius: 50%; background: var(--vermilion); border: 2px solid #fff8eb; box-shadow: 0 0 0 4px rgba(194,59,49,.15); }
+    .mobile-node--one { left: 54%; top: 31%; }
+    .mobile-node--two { left: 66%; top: 37%; }
+    .mobile-node--three { left: 74%; top: 44%; }
+    .mobile-node--four { left: 60%; top: 58%; }
+    .mobile-map-stamp small { position: absolute; left: 7px; bottom: 7px; color: #355159; font: 600 .46rem var(--mono); letter-spacing: .09em; }
     .map-caption { grid-template-columns: 1fr; gap: .62rem; }
     .map-key { max-width: calc(100% - 1.4rem); flex-wrap: wrap; }
     .conflict-dossier { display: block; padding: 1.1rem 1rem; }

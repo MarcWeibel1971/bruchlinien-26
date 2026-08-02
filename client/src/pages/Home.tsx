@@ -43,12 +43,11 @@ import { useMemo, useState, type CSSProperties } from "react";
 type View = "map" | "scenarios" | "swiss" | "workflow";
 type StatusFilter = "Alle" | Conflict["status"];
 
-const LOGO_URL = "/manus-storage/bruchlinien-logo_5a5b27e1.png";
-const ATLAS_REFERENCE_URL = "/manus-storage/bruchlinien-editorial-atlas-reference_f87d314e.jpg";
+const ATLAS_REFERENCE_URL = "/manus-storage/bruchlinien-editorial-atlas-reference_6efa5560.jpg";
 const REGION_PLATES = [
-  { label: "EUROPA / UKRAINE", image: "/manus-storage/bruchlinien-europe-ukraine_1c032e53.jpg", text: "Die europäische Sicherheitsordnung bleibt der zentrale militärische Stresspunkt." },
-  { label: "NAHOST / ROTES MEER", image: "/manus-storage/bruchlinien-middle-east_a1d30f46.jpg", text: "Energie, Schifffahrt und regionale Bündnisse koppeln lokale Gewalt an globale Preise." },
-  { label: "AFRIKA / INDO-PAZIFIK", image: "/manus-storage/bruchlinien-africa-indo-pacific_7a9060cc.jpg", text: "Regionalisierte Kriege und maritime Spannungen formen neue Liefer- und Einflussachsen." },
+  { label: "EUROPA / UKRAINE", plate: "europe", text: "Die europäische Sicherheitsordnung bleibt der zentrale militärische Stresspunkt." },
+  { label: "NAHOST / ROTES MEER", plate: "middle-east", text: "Energie, Schifffahrt und regionale Bündnisse koppeln lokale Gewalt an globale Preise." },
+  { label: "AFRIKA / INDO-PAZIFIK", plate: "africa-pacific", text: "Regionalisierte Kriege und maritime Spannungen formen neue Liefer- und Einflussachsen." },
 ];
 
 const FILTERS: StatusFilter[] = ["Alle", "Eskalierend", "Anhaltend", "Instabil", "Grauzone"];
@@ -84,6 +83,10 @@ function PanelTitle({ kicker, title, action }: { kicker: string; title: string; 
   );
 }
 
+function FractureMark({ compact = false }: { compact?: boolean }) {
+  return <span className={`fracture-mark ${compact ? "fracture-mark--compact" : ""}`} aria-hidden="true"><i /><b /><em /></span>;
+}
+
 export default function Home() {
   const [selectedId, setSelectedId] = useState(CONFLICTS[0].id);
   const [activeView, setActiveView] = useState<View>("map");
@@ -110,7 +113,7 @@ export default function Home() {
       <div className="paper-grain" aria-hidden="true" />
       <header className="atlas-header">
         <div className="brand-lockup">
-          <img src={LOGO_URL} className="brand-mark" alt="Bruchlinien-Signet" />
+          <FractureMark />
           <div>
             <p className="brand-name">BRUCHLINIEN <span>/ 26</span></p>
             <p className="brand-subline">GLOBALE LAGEKARTE · EVIDENZBASIERT</p>
@@ -264,7 +267,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`module-deck module-deck--${activeView}`}>
+      <section className={`module-deck module-deck--${activeView}`} style={{ backgroundImage: `linear-gradient(112deg, rgba(241, 237, 226, .96), rgba(241, 237, 226, .91)), url(${ATLAS_REFERENCE_URL})` }}>
         {activeView === "map" && (
           <div className="map-module-grid enter-brief">
             <div className="module-intro">
@@ -279,7 +282,7 @@ export default function Home() {
             </div>
             <div className="regional-plates">
               {REGION_PLATES.map((plate) => (
-                <article className="region-plate" key={plate.label} style={{ backgroundImage: `linear-gradient(180deg, rgba(19, 34, 43, .08) 15%, rgba(19, 34, 43, .86) 100%), url(${plate.image})` }}>
+                <article className={`region-plate region-plate--${plate.plate}`} key={plate.label}>
                   <span>{plate.label}</span>
                   <p>{plate.text}</p>
                 </article>
@@ -357,7 +360,7 @@ export default function Home() {
       </section>
 
       <footer className="atlas-footer">
-        <div className="footer-brand"><img src={LOGO_URL} alt="" /><span>BRUCHLINIEN / 26</span></div>
+        <div className="footer-brand"><FractureMark compact /><span>BRUCHLINIEN / 26</span></div>
         <p>Ein analytischer Atlas. Keine amtliche Warnplattform und keine Echtzeit-Kriegsführungskarte.</p>
         <a href="https://www.alert.swiss/de/home.html" target="_blank" rel="noreferrer">Amtliche Warnungen: Alertswiss <ExternalLink size={13} /></a>
       </footer>

@@ -75,3 +75,10 @@ Die Wortmarke **BRUCHLINIEN / 26** wird als individuell gesetzte, stark kondensi
 ### Signaturfarbe
 
 **Bruchlinien-Zinnober — `oklch(0.62 0.22 31)`**. Diese Farbe ist ausschließlich für aktive Konflikte, kritische Hinweise und fokussierte Beziehungen reserviert und wird dadurch eindeutig wiedererkennbar.
+
+## Style Decisions
+
+- **Kartenpapier hat Vorrang:** Warmes Elfenbein ist die dominierende Lese- und Kartenfläche. Tiefes Tintenblau rahmt Navigation, Register und Metadaten; Zinnober bleibt auf aktive Konflikte, kritische Hinweise und fokussierte Beziehungen beschränkt.
+- **Jede Primäransicht braucht eine Kartensignatur:** Koordinatengitter, Konfliktknoten, evidenzkodierte Unterstützungsrouten und Registermarken sind sichtbare Informationsträger, nicht nur Legendenkonzepte.
+- **Markenzeichen als Atlasstempel:** Die fragmentierte Globus-/Bruchlinienmarke erscheint ohne Begleittext im Header und Footer sowie als wiederkehrendes geometrisches Motiv in regionalen Analyseplatten.
+- **Editorial statt Lagezentrum:** Hierarchie entsteht aus Spaltenrhythmus, Typografieskala, Quellenstempeln und Papier-/Tinten-Kontrast — nicht aus gleichförmigen dunklen Dashboard-Karten.
