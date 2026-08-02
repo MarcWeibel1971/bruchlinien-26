@@ -19,3 +19,6 @@
 - [x] Interaktive Kartenebenen für Konflikte, Einflussräume und Unterstützungsbeziehungen überarbeiten
 - [x] Import- und Credential-Anleitung für ein bestehendes n8n-Konto prüfen und dokumentieren
 - [x] Kartenrevision und Workflow-Importpfad validieren, versionieren und veröffentlichen
+- [x] Szenarien-, Schweiz- und Wochenlauf-Navigation live reproduzieren und reparieren
+- [x] Alle drei Module auf Desktop und Mobilgerät aktiv testen
+- [x] Modulnavigation korrigiert veröffentlichen

@@ -154,6 +154,8 @@ export default function Home() {
         </section>
       )}
 
+      {activeView === "map" && (
+        <>
       <main className="atlas-workspace">
         <aside className="conflict-register" aria-label="Konfliktregister">
           <div className="register-topline">
@@ -266,6 +268,8 @@ export default function Home() {
           {selectedConflict.sources.slice(0, 2).map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>{source.label}<ExternalLink size={12} /></a>)}
         </div>
       </section>
+        </>
+      )}
 
       <section className={`module-deck module-deck--${activeView}`} style={{ backgroundImage: `linear-gradient(112deg, rgba(241, 237, 226, .96), rgba(241, 237, 226, .91)), url(${ATLAS_REFERENCE_URL})` }}>
         {activeView === "map" && (
