@@ -1,0 +1,237 @@
+{
+  "name": "BRUCHLINIEN / 26 — Wöchentliche Quellenprüfung (Variante B)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "id": "eeb0c068-0483-43af-9146-ae6e3e0d6e01",
+      "name": "Wöchentlicher Start · Montag 07:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1160,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b2a149be-a1a4-43f8-96c9-a13a4da2e102",
+      "name": "Manueller Teststart",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const runDate = new Date().toISOString();\nconst sources = [\n  { source_id: 'ch-ndb', source_name: 'NDB / Sicherheit Schweiz', url: 'https://www.vbs.admin.ch/de/newnsb/jyRmuld1hBVy', tier: 'A', topics: ['schweiz', 'hybrid', 'europa'], base_score: 100 },\n  { source_id: 'ch-bwl', source_name: 'BWL / Versorgungslage', url: 'https://www.bwl.admin.ch/de/versorgungslage', tier: 'A', topics: ['schweiz', 'energie', 'versorgung'], base_score: 100 },\n  { source_id: 'ch-bacs', source_name: 'BACS / Cyberbedrohungslage', url: 'https://www.ncsc.admin.ch/hjb-2025-2-mm-de', tier: 'A', topics: ['schweiz', 'cyber', 'hybrid'], base_score: 100 },\n  { source_id: 'ch-babs', source_name: 'BABS / Nationale Risikoanalyse', url: 'https://blog.alertswiss.ch/de/rubriken/news-babs/die-nationale-risikoanalyse-katastrophen-und-notlagen-schweiz-kns-2025/', tier: 'A', topics: ['schweiz', 'bevoelkerungsschutz', 'vorsorge'], base_score: 100 },\n  { source_id: 'iea-hormuz', source_name: 'IEA / Strait of Hormuz', url: 'https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz', tier: 'A', topics: ['energie', 'nahost', 'handel'], base_score: 90 },\n  { source_id: 'iea-omr', source_name: 'IEA / Oil Market Report', url: 'https://www.iea.org/reports/oil-market-report-april-2026', tier: 'A', topics: ['energie', 'handel'], base_score: 90 },\n  { source_id: 'cfr-tracker', source_name: 'CFR / Global Conflict Tracker', url: 'https://www.cfr.org/global-conflict-tracker', tier: 'B', topics: ['konflikte', 'global'], base_score: 75 },\n  { source_id: 'crisis-group', source_name: 'International Crisis Group / Konfliktanalyse', url: 'https://www.crisisgroup.org/cmt/global/10-conflicts-watch-2026', tier: 'B', topics: ['konflikte', 'global'], base_score: 75 }\n];\nreturn sources.map((source) => ({ json: { ...source, run_id: `bruchlinien-${runDate.slice(0, 10)}`, fetched_at: runDate } }));"
+      },
+      "id": "d5c20389-48f8-4ca6-a323-c8c4d6d4f103",
+      "name": "Quellenregister",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -900,
+        210
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "BruchlinienAtlas/1.0 (weekly evidence review; contact repository maintainers)"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text",
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "ac4376f7-3cac-445d-8e70-981cbd9a6104",
+      "name": "Öffentliche Quelle abrufen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -650,
+        210
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const registry = $('Quellenregister').all();\nfunction clean(raw) {\n  return String(raw ?? '')\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;|&#160;/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\nreturn $input.all().map((item, index) => {\n  const source = registry[index]?.json ?? {};\n  const status = Number(item.json.statusCode ?? 0);\n  const body = item.json.body ?? item.json.data ?? '';\n  const text = clean(body);\n  const validFetch = status >= 200 && status < 400 && text.length >= 300;\n  return {\n    json: {\n      ...source,\n      source_url: source.url,\n      fetched_at: new Date().toISOString(),\n      http_status: status,\n      valid_fetch: validFetch,\n      source_excerpt: text.slice(0, 12000),\n      content_length: text.length,\n      fetch_note: validFetch ? 'Abruf technisch plausibel' : 'Abruf fehlgeschlagen oder Inhalt zu kurz — nur protokollieren, nicht auswerten'\n    }\n  };\n});"
+      },
+      "id": "10e321a5-4dda-4583-a809-72fbdfe88405",
+      "name": "Antwort normalisieren",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -390,
+        210
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cues = [\n  { key: 'amtliche_warnung', label: 'Amtliche Warn- oder Schutzanweisung', weight: 60, re: /alertswiss|warnung|evakuierung|schutzanweisung|notfalltreffpunkt|kontingentierung/i },\n  { key: 'versorgung', label: 'Versorgung oder Pflichtlager', weight: 35, re: /versorgung|pflichtlager|mangellage|rationierung|kontingentierung/i },\n  { key: 'energie', label: 'Energie oder Transport', weight: 25, re: /hormus|rotes meer|energie|mineralöl|strom|gas|schifffahrt/i },\n  { key: 'cyber', label: 'Cyber oder kritische Infrastruktur', weight: 25, re: /cyber|ransomware|phishing|kritische infrastruktur|datenabfluss|ddos/i },\n  { key: 'konflikt', label: 'Konflikteskalation', weight: 20, re: /krieg|konflikt|eskalation|waffenstillstand|truppen|sanktionen/i }\n];\nconst seen = new Set();\nconst rejected = [];\nconst candidates = [];\nfor (const item of $input.all()) {\n  const row = item.json;\n  const canonicalUrl = String(row.source_url ?? '').replace(/\\/$/, '');\n  if (!row.valid_fetch) { rejected.push({ source_id: row.source_id, reason: row.fetch_note }); continue; }\n  if (seen.has(canonicalUrl)) { rejected.push({ source_id: row.source_id, reason: 'Doppelte URL im Wochenlauf' }); continue; }\n  seen.add(canonicalUrl);\n  const evidence = cues.filter((cue) => cue.re.test(row.source_excerpt));\n  const relevance = Math.min(100, Number(row.base_score ?? 0) + evidence.reduce((sum, cue) => sum + cue.weight, 0));\n  candidates.push({\n    candidate_id: `${row.run_id}-${row.source_id}`,\n    source_id: row.source_id,\n    source_name: row.source_name,\n    source_url: row.source_url,\n    source_tier: row.tier,\n    topics: row.topics,\n    fetched_at: row.fetched_at,\n    evidence_tags: evidence.map((cue) => cue.key),\n    evidence_labels: evidence.map((cue) => cue.label),\n    relevance_score: relevance,\n    status: 'REQUIRES_HUMAN_REVIEW',\n    excerpt: row.source_excerpt.slice(0, 4000),\n    publication_rights_note: 'Nur Metadaten, Kurzexcerpt und Link; kein Volltext-Re-Publishing.'\n  });\n}\nreturn [{ json: {\n  schema_version: '1.0.0',\n  run_id: new Date().toISOString().slice(0, 10),\n  generated_at: new Date().toISOString(),\n  review_status: 'REQUIRES_HUMAN_REVIEW',\n  candidates,\n  rejected,\n  quality_rules: { minimum_source_tier: 'B', minimum_fetch_length: 300, automatic_publish: false, corroboration_required_for_material_change: 2 }\n} }];"
+      },
+      "id": "2f3e4a7b-274c-4536-a432-e3a39a35c006",
+      "name": "Deduplizieren und Evidenz bewerten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -120,
+        210
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const packet = $input.first().json;\nconst relevant = packet.candidates.filter((candidate) => candidate.relevance_score >= 100);\nconst overview = {\n  total_sources: packet.candidates.length + packet.rejected.length,\n  valid_candidates: packet.candidates.length,\n  high_relevance_candidates: relevant.length,\n  official_swiss_candidates: packet.candidates.filter((candidate) => candidate.source_tier === 'A' && candidate.topics.includes('schweiz')).length,\n  fetch_failures: packet.rejected.length\n};\nreturn [{ json: {\n  ...packet,\n  overview,\n  reviewer_instructions: [\n    'Nur überprüfbare Sachverhalte in den Kartenbestand übernehmen.',\n    'Materiale Änderungen brauchen zwei unabhängige hochwertige Quellen oder einen klaren amtlichen Lagewechsel.',\n    'Behauptete Waffenlieferungen, Truppeneinsätze oder Opferzahlen ausdrücklich als umstritten markieren, sofern die Quellenlage nicht eindeutig ist.',\n    'Keine persönliche Warnstufe automatisch verändern; nur amtliche Schweizer Anweisungen dürfen Stufe Rot auslösen.',\n    'Nach Freigabe die Änderungen in data/published-state.json und docs/changelog/ dokumentieren; ansonsten Paket als nicht freigegeben archivieren.'\n  ],\n  export_target: 'data/weekly-candidates/<run_id>.review.json',\n  published_state_target: 'data/published-state.json'\n} }];"
+      },
+      "id": "363aa6c1-d839-4d06-ad45-facaf2e5f107",
+      "name": "Prüfpaket erstellen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        150,
+        210
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "1fca842d-5f67-42e0-8f29-90e267037108",
+      "name": "Menschliche Freigabe erforderlich",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        420,
+        210
+      ]
+    }
+  ],
+  "connections": {
+    "Wöchentlicher Start · Montag 07:30": {
+      "main": [
+        [
+          {
+            "node": "Quellenregister",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manueller Teststart": {
+      "main": [
+        [
+          {
+            "node": "Quellenregister",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quellenregister": {
+      "main": [
+        [
+          {
+            "node": "Öffentliche Quelle abrufen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Öffentliche Quelle abrufen": {
+      "main": [
+        [
+          {
+            "node": "Antwort normalisieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Antwort normalisieren": {
+      "main": [
+        [
+          {
+            "node": "Deduplizieren und Evidenz bewerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplizieren und Evidenz bewerten": {
+      "main": [
+        [
+          {
+            "node": "Prüfpaket erstellen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prüfpaket erstellen": {
+      "main": [
+        [
+          {
+            "node": "Menschliche Freigabe erforderlich",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Zurich",
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bruchlinien-atlas-template"
+  },
+  "tags": [
+    {
+      "name": "geopolitics"
+    },
+    {
+      "name": "human-review-required"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "published_at": "2026-08-02T09:20:00+02:00",
+  "atlas_version": "2026.08.02",
+  "review_status": "INITIAL_CURATED_STATE",
+  "scenario_weights": {
+    "belastete_normalitaet": 48,
+    "wirtschaftlicher_stressraum": 27,
+    "hybride_stressprobe": 18,
+    "harte_sicherheitszaesur": 7
+  },
+  "publication_rule": "Materielle Änderungen erfordern mindestens zwei unabhängige hochwertige Quellen oder einen klaren amtlichen Lagewechsel; automatische Veröffentlichung ist deaktiviert.",
+  "private_warning_rule": "Nur konkrete Weisungen zuständiger Schweizer Behörden können eine private Warnstufe Rot auslösen."
+}
